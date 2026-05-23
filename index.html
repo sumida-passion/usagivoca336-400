@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Vocabulary Rabbit 0336-0400</title>
+<style>
+  :root {
+    --bg1:#f7f4e8; --bg2:#d9f0ff; --ink:#222; --main:#ff8a00; --sub:#25a4ff; --ok:#13b86f; --ng:#ff4664;
+    --card:rgba(255,255,255,.88);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; width:100%; height:100%; overflow:hidden; font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color:var(--ink); }
+  body {
+    background:
+      radial-gradient(circle at 20% 18%, #fff6bd 0 15%, transparent 16%),
+      radial-gradient(circle at 84% 12%, #ffc7dc 0 10%, transparent 11%),
+      linear-gradient(135deg,var(--bg1),var(--bg2));
+    touch-action: manipulation;
+  }
+  .app { position:relative; width:100vw; height:100dvh; min-height:100svh; padding: max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom)); }
+  .screen { position:absolute; inset:0; display:none; padding:18px; }
+  .screen.active { display:flex; }
+  .title { align-items:center; justify-content:center; text-align:center; }
+  .panel {
+    width:min(920px,96vw); max-height:94svh; overflow:auto; background:var(--card); border:4px solid #222;
+    border-radius:28px; box-shadow:0 14px 0 rgba(0,0,0,.20); padding:22px;
+  }
+  h1 { margin:4px 0 8px; font-size:clamp(34px,7vw,72px); line-height:1; letter-spacing:.02em; }
+  .subtitle { font-weight:800; opacity:.75; font-size:clamp(14px,2.4vw,22px); }
+  .rabbitHero { width:min(240px,42vw); height:auto; margin:10px auto -4px; display:block; filter:drop-shadow(0 10px 0 rgba(0,0,0,.14)); }
+  .choiceRow { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:18px 0; }
+  button {
+    border:3px solid #222; border-radius:20px; background:white; padding:14px 20px; font-weight:900; font-size:clamp(18px,3vw,28px);
+    box-shadow:0 8px 0 #222; transform:translateY(0); cursor:pointer; color:#222;
+  }
+  button:active { transform:translateY(6px); box-shadow:0 2px 0 #222; }
+  .goalBtn.selected { background:#ffe05c; }
+  .startBtn { background:linear-gradient(180deg,#ffce4a,#ff8a00); min-width:min(420px,88vw); font-size:clamp(26px,5vw,44px); }
+  .game { flex-direction:column; gap:10px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:900; }
+  .pill { background:rgba(255,255,255,.8); border:3px solid #222; border-radius:999px; padding:8px 12px; box-shadow:0 4px 0 rgba(0,0,0,.18); }
+  .stage { flex:1; display:grid; grid-template-columns: minmax(170px,300px) 1fr; gap:14px; min-height:0; align-items:stretch; }
+  .rabbitBox { background:rgba(255,255,255,.58); border:3px solid rgba(0,0,0,.2); border-radius:24px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; min-height:0; }
+  .rabbit { width:min(250px,28vw); max-height:45svh; object-fit:contain; filter:drop-shadow(0 10px 0 rgba(0,0,0,.16)); transition:transform .18s ease; }
+  .rabbit.pop { animation:pop .34s ease; }
+  @keyframes pop { 0%{transform:scale(.95) rotate(-3deg)} 50%{transform:scale(1.12) rotate(3deg)} 100%{transform:scale(1)} }
+  .bubble { margin-top:8px; background:#fff; border:3px solid #222; border-radius:18px; padding:10px 12px; font-weight:900; min-height:48px; width:100%; text-align:center; }
+  .quizCard { background:var(--card); border:4px solid #222; border-radius:28px; box-shadow:0 10px 0 rgba(0,0,0,.18); padding:16px; display:flex; flex-direction:column; min-height:0; }
+  .qLabel { font-weight:900; opacity:.65; }
+  .word { font-family: Georgia, "Times New Roman", serif; font-size:clamp(48px,9vw,106px); font-weight:900; text-align:center; margin:2px 0 12px; color:#111; }
+  .answers { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:auto; }
+  .answer { min-height:76px; font-size:clamp(17px,2.5vw,28px); text-align:left; box-shadow:0 7px 0 #222; background:#fff; }
+  .answer.correctFlash { background:#7dffb9; }
+  .answer.wrongFlash { background:#ff9aad; }
+  .combo { font-size:clamp(20px,4vw,44px); color:#ff4b00; text-shadow:2px 2px 0 #fff; }
+  .result { align-items:center; justify-content:center; text-align:center; }
+  .stats { font-size:clamp(18px,3vw,30px); font-weight:900; line-height:1.8; }
+  .small { font-size:14px; opacity:.7; font-weight:700; }
+  .floatText { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); font-size:clamp(42px,9vw,100px); font-weight:1000; pointer-events:none; text-shadow:4px 4px 0 #fff, -2px -2px 0 #fff; animation:fly .7s ease forwards; z-index:10; }
+  @keyframes fly { from{opacity:0; transform:translate(-50%,-30%) scale(.7)} 20%{opacity:1} to{opacity:0; transform:translate(-50%,-95%) scale(1.25)} }
+  @media (max-width:720px) {
+    .stage { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+    .rabbitBox { flex-direction:row; justify-content:flex-start; min-height:120px; }
+    .rabbit { width:110px; max-height:115px; }
+    .bubble { margin:0 0 0 8px; }
+    .answers { grid-template-columns:1fr; gap:9px; }
+    .answer { min-height:58px; }
+    .word { font-size:52px; margin:0 0 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="screen title active" id="titleScreen">
+    <div class="panel">
+      <h1>Vocabulary<br>Rabbit</h1>
+      <div class="subtitle">0336〜0400 英単語チャレンジ</div>
+      <img class="rabbitHero" id="heroRabbit" alt="rabbit">
+      <div class="subtitle">クリア条件を選んでスタート</div>
+      <div class="choiceRow">
+        <button class="goalBtn selected" data-goal="5" data-mode="normal">5連続</button>
+        <button class="goalBtn" data-goal="10" data-mode="normal">10連続</button>
+        <button class="goalBtn" data-goal="15" data-mode="normal">15連続</button>
+        <button class="goalBtn" data-goal="65" data-mode="block70">65問チャレンジ</button>
+        <button class="goalBtn oniBtn" data-goal="65" data-mode="oni70">鬼65問</button>
+      </div>
+      <button class="startBtn" id="startBtn">START!</button>
+      <p class="small">単語に合う意味をタップ。65問チャレンジは10問ブロック制。鬼65問はミスすると1問目から。</p>
+    </div>
+  </section>
+
+  <section class="screen title" id="studentScreen">
+    <div class="panel">
+      <h1>鬼65問<br>チャレンジ</h1>
+      <div class="subtitle">スクショ提出用に、クラス番号だけ入力してください</div>
+      <div style="margin:20px auto;max-width:520px;text-align:left;">
+        <label for="studentCode" style="display:block;font-weight:900;font-size:clamp(18px,3vw,28px);margin-bottom:8px;">クラス番号</label>
+        <input id="studentCode" inputmode="numeric" autocomplete="off" placeholder="例：20312" maxlength="12"
+          style="width:100%;font-size:clamp(28px,5vw,46px);font-weight:900;padding:14px 18px;border:4px solid #222;border-radius:20px;box-shadow:0 8px 0 rgba(0,0,0,.18);">
+        <div class="small" style="margin-top:8px;">名前は入力しないでください。例：2年3組12番 → 20312 など</div>
+      </div>
+      <div class="choiceRow">
+        <button id="studentStartBtn" class="startBtn">鬼モード開始</button>
+        <button id="studentBackBtn">戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen game" id="gameScreen">
+    <div class="topbar">
+      <div class="pill">目標：<span id="goalView">5</span></div>
+      <div class="pill combo">COMBO <span id="comboView">0</span></div>
+      <div class="pill">TIME <span id="timeView">00:00</span></div>
+      <div class="pill">正解 <span id="scoreView">0</span> / <span id="totalView">0</span></div>
+    </div>
+    <div class="stage">
+      <div class="rabbitBox">
+        <img class="rabbit" id="rabbit" alt="rabbit">
+        <div class="bubble" id="bubble">いくよ！</div>
+      </div>
+      <div class="quizCard">
+        <div class="qLabel" id="numberView">No.0336</div>
+        <div class="word" id="wordView">hurt</div>
+        <div class="answers" id="answers"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen result" id="resultScreen">
+    <div class="panel">
+      <h1>Clear!</h1>
+      <img class="rabbitHero" id="resultRabbit" alt="rabbit">
+      <div class="stats">
+        <div><span id="resultGoal">5</span> 達成！</div>
+        <div>正解数：<span id="resultScore">0</span></div>
+        <div>挑戦数：<span id="resultTotal">0</span></div>
+        <div>クリアタイム：<span id="resultTime">00:00</span></div>
+        <div id="certificate" style="display:none;margin-top:12px;padding:16px;border:4px solid #222;border-radius:22px;background:#fff8d6;box-shadow:0 8px 0 rgba(0,0,0,.18);">
+          <div style="font-size:clamp(24px,4vw,42px);font-weight:1000;">鬼65問 完全制覇 認定証</div>
+          <div style="font-size:clamp(20px,3vw,34px);font-weight:1000;">クラス番号：<span id="certStudent">---</span></div>
+          <div style="font-size:clamp(17px,2.4vw,26px);font-weight:900;">あなたは65語を一度も間違えずに走り切りました。</div>
+          <div style="font-size:clamp(20px,3vw,34px);font-weight:1000;">認定タイム：<span id="certTime">00:00</span></div>
+          <div class="small" style="margin-top:8px;">この画面をスクリーンショットして提出してください。</div>
+        </div>
+      </div>
+      <div class="choiceRow">
+        <button id="againBtn">もう一回</button>
+        <button id="homeBtn">タイトルへ</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const WORDS = [["0336", "hurt", "【動】傷つける"], ["0337", "weight", "【名】体重"], ["0338", "comfortable", "【形】快い"], ["0339", "author", "【名】著者"], ["0340", "standard", "【名】基準"], ["0341", "range", "【名】範囲"], ["0342", "complex", "【形】複雑な"], ["0343", "paragraph", "【名】段落"], ["0344", "current", "【形】現在の"], ["0345", "advance", "【名】進歩"], ["0346", "claim", "【動】主張する"], ["0347", "contribute", "【動】貢献する"], ["0348", "combine", "【動】結合させる"], ["0349", "despite", "【前】〜にもかかわらず"], ["0350", "psychology", "【名】心理学"], ["0351", "heavy", "【形】重い"], ["0352", "wide", "【形】広い"], ["0353", "attitude", "【名】態度"], ["0354", "distance", "【名】距離"], ["0355", "deep", "【形】深い"], ["0356", "respect", "【名】尊敬"], ["0357", "voice", "【名】声"], ["0358", "image", "【名】像"], ["0359", "record", "【名】記録"], ["0360", "demand", "【名】要求"], ["0361", "advice", "【名】忠告"], ["0362", "message", "【名】伝言"], ["0363", "customer", "【名】客"], ["0364", "immediately", "【副】直ちに"], ["0365", "indeed", "【副】本当に"], ["0366", "degree", "【名】程度"], ["0367", "protect", "【動】保護する"], ["0368", "spread", "【動】広げる"], ["0369", "crowd", "【名】群衆"], ["0370", "hide", "【動】隠す"], ["0371", "source", "【名】源"], ["0372", "original", "【形】元の"], ["0373", "huge", "【形】巨大な"], ["0374", "expensive", "【形】高価な"], ["0375", "maintain", "【動】維持する"], ["0376", "account", "【動】説明する"], ["0377", "survey", "【名】調査"], ["0378", "indicate", "【動】指し示す"], ["0379", "principle", "【名】原理"], ["0380", "assume", "【動】〜だと思う"], ["0381", "decade", "【名】10年間"], ["0382", "die", "【動】死ぬ"], ["0383", "touch", "【名】接触"], ["0384", "lie", "【動】横たわる"], ["0385", "strange", "【形】変わった"], ["0386", "rate", "【名】割合"], ["0387", "program", "【名】番組"], ["0388", "throughout", "【前】〜の隅から隅まで"], ["0389", "straight", "【形】まっすぐな"], ["0390", "careful", "【形】注意［用心］深い"], ["0391", "rule", "【名】規則"], ["0392", "raise", "【動】上げる"], ["0393", "middle", "【名】中間"], ["0394", "medical", "【形】医学の"], ["0395", "contact", "【名】接触"], ["0396", "respond", "【動】応答する"], ["0397", "unique", "【形】独特の"], ["0398", "satisfy", "【動】満足させる"], ["0399", "determine", "【動】決定する"], ["0400", "convenient", "【形】便利な"]];
+const IMAGE_BASE = "https://sumida-passion.github.io/usagivoca1-70/images/";
+const RABBITS = Array.from({length:16}, (_,i) => IMAGE_BASE + "rabbit" + String(i+1).padStart(2,"0") + ".png?v=20260523");
+
+const state = {
+  goal: 5, mode: 'normal', combo: 0, score: 0, total: 0, current: null, locked: false,
+  lastWords: [], challenge: [], challengeIndex: 0, startTime: 0, timerId: null, elapsed: 0, studentCode: ''
+};
+
+const el = {
+  title: document.getElementById('titleScreen'), game: document.getElementById('gameScreen'),
+  student: document.getElementById('studentScreen'), result: document.getElementById('resultScreen'),
+  goalView: document.getElementById('goalView'), comboView: document.getElementById('comboView'),
+  scoreView: document.getElementById('scoreView'), totalView: document.getElementById('totalView'),
+  timeView: document.getElementById('timeView'), numberView: document.getElementById('numberView'),
+  wordView: document.getElementById('wordView'), answers: document.getElementById('answers'),
+  rabbit: document.getElementById('rabbit'), bubble: document.getElementById('bubble'),
+  heroRabbit: document.getElementById('heroRabbit'), resultRabbit: document.getElementById('resultRabbit'),
+  resultGoal: document.getElementById('resultGoal'), resultScore: document.getElementById('resultScore'),
+  resultTotal: document.getElementById('resultTotal'), resultTime: document.getElementById('resultTime'),
+  certificate: document.getElementById('certificate'), certTime: document.getElementById('certTime'),
+  certStudent: document.getElementById('certStudent'), studentCode: document.getElementById('studentCode'),
+  studentStartBtn: document.getElementById('studentStartBtn'), studentBackBtn: document.getElementById('studentBackBtn')
+};
+
+el.heroRabbit.src = RABBITS[0]; el.rabbit.src = RABBITS[0]; el.resultRabbit.src = RABBITS[15];
+
+function show(screen) {
+  [el.title, el.student, el.game, el.result].forEach(s => s.classList.remove('active'));
+  screen.classList.add('active');
+}
+
+document.querySelectorAll('.goalBtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.goalBtn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.goal = Number(btn.dataset.goal);
+    state.mode = btn.dataset.mode || 'normal';
+  });
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  if (state.mode === 'oni70') {
+    el.studentCode.value = state.studentCode || '';
+    show(el.student);
+    setTimeout(() => el.studentCode.focus(), 120);
+  } else startGame();
+});
+document.getElementById('againBtn').addEventListener('click', startGame);
+document.getElementById('homeBtn').addEventListener('click', () => show(el.title));
+el.studentBackBtn.addEventListener('click', () => show(el.title));
+el.studentStartBtn.addEventListener('click', () => {
+  const code = sanitizeCode(el.studentCode.value);
+  if (!code) {
+    el.studentCode.style.background = '#ffe1eb';
+    setRabbit(1, '番号を入れてね');
+    return;
+  }
+  state.studentCode = code;
+  startGame();
+});
+el.studentCode.addEventListener('input', () => {
+  el.studentCode.value = sanitizeCode(el.studentCode.value);
+  el.studentCode.style.background = '#fff';
+});
+el.studentCode.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.studentStartBtn.click(); });
+
+function sanitizeCode(value) { return String(value || '').replace(/[^0-9A-Za-z\-]/g, '').slice(0, 12); }
+
+function startGame() {
+  state.combo = 0; state.score = 0; state.total = 0; state.locked = false; state.lastWords = [];
+  state.challenge = createChallengeSet(state.goal, state.mode);
+  state.challengeIndex = 0; state.startTime = Date.now(); state.elapsed = 0;
+  startTimer(); updateStats(); setRabbit(0, 'いくよ！'); show(el.game); nextQuestion();
+}
+
+function updateStats() {
+  el.goalView.textContent = modeLabel(); el.comboView.textContent = state.combo;
+  el.scoreView.textContent = state.score; el.totalView.textContent = state.total;
+  el.timeView.textContent = formatTime(state.elapsed);
+}
+
+function modeLabel() {
+  if (state.mode === 'block70') return '65問チャレンジ';
+  if (state.mode === 'oni70') return '鬼65問';
+  return state.goal + '連続';
+}
+
+function startTimer() {
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    state.elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+    if (el.timeView) el.timeView.textContent = formatTime(state.elapsed);
+  }, 250);
+}
+function stopTimer() {
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = null;
+  state.elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+}
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return m + ':' + s;
+}
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i=arr.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+function createChallengeSet(count, mode) {
+  let picked;
+  if (mode === 'block70' || mode === 'oni70') picked = shuffle(WORDS).slice(0, Math.min(count, WORDS.length));
+  else picked = shuffle(WORDS).slice(0, count);
+  return picked.map(q => {
+    const wrongs = shuffle(WORDS.filter(w => w[0] !== q[0])).slice(0, 3);
+    return { q, choices: shuffle([q, ...wrongs]) };
+  });
+}
+function nextQuestion() {
+  state.locked = false;
+  const item = state.challenge[state.challengeIndex];
+  const q = item.q;
+  state.current = q;
+  el.numberView.textContent = 'No.' + q[0] + '　' + (state.challengeIndex + 1) + '/' + state.challenge.length;
+  el.wordView.textContent = q[1];
+  el.answers.innerHTML = '';
+  item.choices.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.textContent = c[2];
+    b.addEventListener('click', () => answer(c, b));
+    el.answers.appendChild(b);
+  });
+}
+function answer(choice, btn) {
+  if (state.locked) return;
+  state.locked = true;
+  state.total++;
+  const ok = choice[0] === state.current[0];
+  if (ok) {
+    state.score++; state.combo++; state.challengeIndex++;
+    btn.classList.add('correctFlash'); correctEffect();
+    if (state.challengeIndex >= state.challenge.length) {
+      updateStats(); setTimeout(clearGame, 800); return;
+    }
+  } else {
+    state.combo = 0;
+    if (state.mode === 'block70') state.challengeIndex = Math.floor(state.challengeIndex / 10) * 10;
+    else state.challengeIndex = 0;
+    btn.classList.add('wrongFlash');
+    [...el.answers.children].forEach(b => { if (b.textContent === state.current[2]) b.classList.add('correctFlash'); });
+    wrongEffect();
+  }
+  updateStats();
+  setTimeout(nextQuestion, ok ? 650 : 1050);
+}
+function setRabbit(index, text) {
+  el.rabbit.src = RABBITS[index % RABBITS.length];
+  el.rabbit.classList.remove('pop');
+  void el.rabbit.offsetWidth;
+  el.rabbit.classList.add('pop');
+  el.bubble.textContent = text;
+}
+function correctEffect() {
+  const imgs = [5,6,7,9,13,14];
+  const lines = ['キター！', 'おおお!!', 'いい感じ！', 'その調子！', '連続だ！', 'オーッ!!'];
+  const i = Math.floor(Math.random()*imgs.length);
+  setRabbit(imgs[i], lines[i]);
+  soundOK();
+  floatText(state.combo >= 3 ? state.combo + ' COMBO!' : 'OK!', '#13b86f');
+}
+function wrongEffect() {
+  const imgs = [1,4,8,10,11,12];
+  const lines = ['うーん…', 'え!?', '惜しい！', 'もう一回！', '落ち着いて！', '次いこう！'];
+  const i = Math.floor(Math.random()*imgs.length);
+  setRabbit(imgs[i], lines[i]);
+  soundNG();
+  floatText('MISS!', '#ff4664');
+}
+function clearGame() {
+  stopTimer(); soundClear(); show(el.result);
+  el.resultRabbit.src = RABBITS[15];
+  el.resultGoal.textContent = modeLabel();
+  el.resultScore.textContent = state.score;
+  el.resultTotal.textContent = state.total;
+  el.resultTime.textContent = formatTime(state.elapsed);
+  if (state.mode === 'oni70') {
+    el.certificate.style.display = 'block';
+    el.certTime.textContent = formatTime(state.elapsed);
+    el.certStudent.textContent = state.studentCode || '---';
+  } else el.certificate.style.display = 'none';
+  floatText('CLEAR!', '#ff8a00');
+}
+function floatText(text, color) {
+  const d = document.createElement('div');
+  d.className = 'floatText';
+  d.textContent = text;
+  d.style.color = color;
+  document.getElementById('app').appendChild(d);
+  setTimeout(()=>d.remove(), 750);
+}
+
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function beep(freq, time, type='sine', gain=.08, delay=0) {
+  const ctx = getAudio();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+  g.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+  g.gain.exponentialRampToValueAtTime(gain, ctx.currentTime + delay + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + time);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + time + 0.02);
+}
+function soundOK() {
+  beep(740,.09,'square',.06,0); beep(980,.10,'square',.055,.08); beep(1320,.12,'triangle',.05,.17);
+}
+function soundNG() { beep(220,.16,'sawtooth',.08,0); beep(150,.18,'sawtooth',.06,.12); }
+function soundClear() {
+  [523,659,784,1046,1318].forEach((f,i)=>beep(f,.16,'square',.07,i*.09));
+  setTimeout(()=>{try{navigator.vibrate && navigator.vibrate([40,30,40]);}catch(e){}},50);
+}
+</script>
+</body>
+</html>
